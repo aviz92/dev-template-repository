@@ -1,12 +1,25 @@
 # https://pre-commit.com
 # https://github.com/pre-commit
-# To install pre-commit: `uv run pre-commit install --hook-type pre-push`
+# To install pre-commit: `uv run pre-commit install` (installs all hook types from default_install_hook_types)
 # pre-commit run --all-files
 # uv run pre-commit run --all-files
 
+default_install_hook_types: [pre-commit, pre-push, commit-msg]
 default_stages: [pre-commit, pre-push]
 
 repos: # Black → isort → Ruff (fix=false) → Pylint
+  # ### conventional commits (commit message validation) ###
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        name: Conventional Commits (commit message)
+        stages: [ commit-msg ]
+        args: [
+          "feat", "fix", "refactor", "test", "chore", "docs",
+          "perf", "ci", "build", "style", "revert",
+        ]
+
   # ### pre-commit-hooks ###
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.5.0
