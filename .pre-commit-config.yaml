@@ -101,3 +101,12 @@ repos: # Black → isort → Ruff (fix=false) → Pylint
           - "--enable-all-extensions"
         files: ^tests/
         additional_dependencies: [ "pylint-django", "pylint-flask" ]
+
+  # ### pyrefly ###
+  - repo: local
+    hooks:
+      - id: pyrefly
+        name: pyrefly
+        entry: uv run pyrefly check
+        language: system
+        pass_filenames: false
