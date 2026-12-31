@@ -21,10 +21,16 @@ def get_user_packages(user: str) -> list[str]:
 
     Returns:
         Sorted list of package names owned by the user.
+
+    Raises:
+        TypeError: If PyPI returns an unexpected response shape.
     """
     client = xmlrpc.client.ServerProxy("https://pypi.org/pypi")
-    roles: list[list[str]] = client.user_packages(user)
-    return sorted({pkg for _, pkg in roles})
+    roles = client.user_packages(user)
+    if not isinstance(roles, list):
+        logger.error("Unexpected PyPI user_packages response for %s: %r", user, roles)
+        raise TypeError(f"Expected list of [role, package] pairs from PyPI, got {type(roles).__name__}")
+    return sorted({str(pkg) for _, pkg in roles})
 
 
 def get_latest_version(package: str) -> str:
