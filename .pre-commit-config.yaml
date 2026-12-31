@@ -45,6 +45,13 @@ repos: # Black → isort → Ruff (fix=false) → Pylint
         types: [ python ]               # Only run on Python files
       - id: detect-private-key          # Detects private keys in files
       - id: mixed-line-ending           # Detects mixed line endings
+      - id: no-commit-to-branch         # Blocks commits to main/master and to badly named branches
+        name: Branch name validation
+        args: [
+          "--branch", "main",
+          "--branch", "master",
+          "--pattern", "^(?!(feat|feature|fix|chore|docs|refactor|test|ci|hotfix|release)/[a-z0-9._-]+$).*",
+        ]
 
       # - id: requirements-txt-fixer    # Sorts and removes duplicates in requirements.txt files
       # - id: double-quote-string-fixer # Converts single quotes to double quotes in strings
